@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StandUp Lucky Draw</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fefefe;
+      padding-top: 50px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:disabled {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+    #prize {
+      margin-top: 30px;
+    }
+    #prize img {
+      width: 200px;
+      height: auto;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 StandUp Lucky Draw 🎁</h1>
+  <button id="drawBtn" onclick="drawPrize()">Draw Now</button>
+
+  <div id="prize">
+    <!-- Prize will appear here -->
+  </div>
+
+  <script>
+    const prizes = [
+      { name: "ZeroPain 30ml", img: "https://i.imgur.com/EPXZbo0.jpeg" },
+      { name: "Foot Bath Bucket 泡脚桶", img: "https://i.imgur.com/nXf9MjP.jpeg" },
+      { name: "StandUp Shaker 摇摇杯", img: "https://i.imgur.com/Oq7mgvm.jpeg" },
+      { name: "Muscle Tape 肌肉贴布", img: "https://i.imgur.com/ww5cvkN.jpeg" },
+      { name: "RM100 Voucher 😆", img: "https://i.imgur.com/kWTBzVq.png" }
+    ];
+
+    const btn = document.getElementById("drawBtn");
+    const prizeDiv = document.getElementById("prize");
+
+    // Check if user has already drawn
+    if (localStorage.getItem("standupPrize")) {
+      const savedPrize = JSON.parse(localStorage.getItem("standupPrize"));
+      showPrize(savedPrize);
+      btn.disabled = true;
+    }
+
+    function drawPrize() {
+      const result = prizes[Math.floor(Math.random() * prizes.length)];
+      localStorage.setItem("standupPrize", JSON.stringify(result));
+      showPrize(result);
+      btn.disabled = true;
+    }
+
+    function showPrize(prize) {
+      prizeDiv.innerHTML = `
+        <h2>🎉 Congratulations! You got: ${prize.name}</h2>
+        <img src="${prize.img}" alt="${prize.name}">
+      `;
+    }
+  </script>
+
+</body>
+</html>
